@@ -260,10 +260,15 @@ function openMenu() {
   const total = store.stars.reduce((a, b) => a + (b || 0), 0);
   $('stars-total').textContent = `★ ${total}/${LEVELS.length * 3}`;
   $('records').textContent = `Best score ${store.best}${store.bestTile ? ` · hottest ever ${metal(store.bestTile).name}` : ''}`;
+  syncToggles();
+  show('menu');
+}
+function syncToggles() {
   const p = getPrefs();
   $('music-btn').setAttribute('aria-pressed', String(p.music));
   $('sfx-btn').setAttribute('aria-pressed', String(p.sfx));
-  show('menu');
+  $('music-btn').textContent = `♪ Music: ${p.music ? 'On' : 'Off'}`;
+  $('sfx-btn').textContent = `🔊 Sound: ${p.sfx ? 'On' : 'Off'}`;
 }
 function openLevels() {
   const grid = $('level-grid'); grid.innerHTML = '';
@@ -291,8 +296,8 @@ $('how-close').addEventListener('click', () => { sfx('click'); localStorage.setI
 $('end-primary').addEventListener('click', () => { sfx('click'); hideAll(); endPrimary(); });
 $('end-secondary').addEventListener('click', () => { sfx('click'); endSecondary(); });
 $('restart-btn').addEventListener('click', () => { unlock(); sfx('click'); localStorage.removeItem('smelt.save'); start(mode); });
-$('music-btn').addEventListener('click', e => { unlock(); const on = !getPrefs().music; setMusic(on); (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(on)); });
-$('sfx-btn').addEventListener('click', e => { unlock(); const on = !getPrefs().sfx; setSfx(on); (e.currentTarget as HTMLElement).setAttribute('aria-pressed', String(on)); sfx('click'); });
+$('music-btn').addEventListener('click', () => { unlock(); setMusic(!getPrefs().music); syncToggles(); });
+$('sfx-btn').addEventListener('click', () => { unlock(); setSfx(!getPrefs().sfx); syncToggles(); sfx('click'); });
 
 // ---------- input ----------
 const KEYS: Record<string, Dir> = {

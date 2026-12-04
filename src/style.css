@@ -194,7 +194,7 @@ body::before { /* drifting embers */
 .tag { margin: 0 0 6px; text-align: center; color: var(--muted); }
 .toggles { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
 .chip { font: inherit; font-weight: 700; color: var(--ink); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; background: rgba(255, 255, 255, 0.06); }
-.chip[aria-pressed='false'] { opacity: 0.45; text-decoration: line-through; }
+.chip[aria-pressed="false"] { opacity: 0.55; }
 .records { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
 .how { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
 .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
