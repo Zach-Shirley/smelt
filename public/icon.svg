@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#ff6a1a"/><stop offset="0.45" stop-color="#5a1e08"/><stop offset="1" stop-color="#140b08"/></radialGradient>
+    <linearGradient id="ingot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.5" stop-color="#ffd45c"/><stop offset="1" stop-color="#e3801f"/></linearGradient>
+    <linearGradient id="ingot2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M136 300 L376 300 L410 380 L102 380 Z" fill="#ffb347" filter="url(#glow)" opacity="0.8"/>
+  <path d="M150 312 L362 312 L392 382 L120 382 Z" fill="url(#ingot2)"/>
+  <path d="M176 160 L336 160 L372 280 L140 280 Z" fill="#fff0b0" filter="url(#glow)" opacity="0.9"/>
+  <path d="M184 168 L328 168 L360 276 L152 276 Z" fill="url(#ingot)"/>
+  <path d="M196 180 L316 180 L340 262 L172 262 Z" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="6"/>
+  <g fill="#fff3c4">
+    <circle cx="120" cy="140" r="6"/><circle cx="400" cy="120" r="5"/><circle cx="420" cy="230" r="4"/><circle cx="96" cy="250" r="4"/><circle cx="256" cy="96" r="5"/>
+  </g>
+</svg>

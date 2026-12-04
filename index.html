@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#140b08" />
+    <meta name="description" content="Smelt: slide glowing ingots together on the anvil and fuse them up the metal ladder, from Tin to Sunsteel." />
+    <meta property="og:title" content="Smelt" />
+    <meta property="og:description" content="Fuse ingots from dull Tin to white-hot Sunsteel. A forge puzzle from Foundry." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Smelt</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <h1 class="logo" aria-label="Smelt">SM<span>E</span>LT</h1>
+        <div class="stats">
+          <div class="stat"><small>Score</small><b id="score">0</b></div>
+          <div class="stat"><small id="best-label">Best</small><b id="best">0</b></div>
+        </div>
+      </header>
+
+      <div class="bar">
+        <button class="btn ghost" id="menu-btn" type="button" aria-label="Menu">☰ Menu</button>
+        <div class="mode" id="mode-label">Endless Forge</div>
+        <button class="btn ghost" id="restart-btn" type="button" aria-label="Restart">↻ New</button>
+      </div>
+
+      <div class="goal" id="goal" hidden></div>
+
+      <main class="stage">
+        <div class="board" id="board">
+          <div class="cells" id="cells"></div>
+          <div class="tiles" id="tiles"></div>
+          <canvas class="sparks" id="sparks"></canvas>
+        </div>
+      </main>
+
+      <div class="tools">
+        <button class="btn hammer" id="hammer-btn" type="button" title="Hammer: smash one ingot (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5l6 6-2.6 2.6-1.7-1.7-8.9 8.9a1.8 1.8 0 01-2.6-2.6l8.9-8.9-1.7-1.7z" /></svg>
+          Hammer <span id="hammers">×1</span>
+        </button>
+        <div class="heat" title="Hottest ingot this run"><small>Hottest</small><b id="hottest">Tin</b></div>
+        <div class="pad" aria-label="Direction buttons">
+          <button type="button" data-dir="up" aria-label="Slide up">▲</button>
+          <button type="button" data-dir="left" aria-label="Slide left">◀</button>
+          <button type="button" data-dir="down" aria-label="Slide down">▼</button>
+          <button type="button" data-dir="right" aria-label="Slide right">▶</button>
+        </div>
+      </div>
+      <p class="hint" id="hint">Swipe the anvil or use the arrow keys / WASD.</p>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+
+    <section class="overlay" id="menu" hidden>
+      <div class="panel">
+        <h2 class="logo big">SM<span>E</span>LT</h2>
+        <p class="tag">Slide. Fuse. Heat the metal.</p>
+        <button class="btn primary" id="play-endless" type="button">Endless Forge</button>
+        <button class="btn" id="play-commissions" type="button">Commissions <span id="stars-total"></span></button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+        <button class="btn ghost" id="close-menu" type="button">Back to anvil</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="levels" hidden>
+      <div class="panel wide">
+        <h2>Commissions</h2>
+        <p class="tag">Forge orders. Fewer moves earn more stars.</p>
+        <div class="level-grid" id="level-grid"></div>
+        <button class="btn ghost" id="levels-back" type="button">Back</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>Every move slides <b>all</b> ingots as far as they go.</li>
+          <li>Two ingots of the same metal that touch <b>fuse</b> into the next metal up.</li>
+          <li>A new Tin or Copper ingot cools onto the anvil after each move.</li>
+          <li><b>Slag stones</b> never move. Ingots can't pass or fuse through them.</li>
+          <li>The <b>Hammer</b> smashes one ingot. You earn another each time you forge a new hottest metal from Silver up.</li>
+          <li>The ladder: Tin · Copper · Bronze · Iron · Steel · Cobalt · Silver · Gold · Platinum · Emberite · Sunsteel · Starmetal</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">The forge went cold</h2>
+        <p class="tag" id="end-text"></p>
+        <div class="end-stars" id="end-stars"></div>
+        <button class="btn primary" id="end-primary" type="button">Forge again</button>
+        <button class="btn" id="end-secondary" type="button">Menu</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
